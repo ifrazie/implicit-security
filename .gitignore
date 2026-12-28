@@ -70,3 +70,6 @@ amplify_outputs.json
 
 # Kiro
 *.kiro
+
+.secrets/
+/amplify.local.json

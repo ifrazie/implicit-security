@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Send, CheckCircle } from 'lucide-react';
-import { generateClient } from 'aws-amplify/data';
-import type { Schema } from '../../amplify/data/resource';
-
-const client = generateClient<Schema>();
+import { backend } from '../backend';
 
 export const Contact = () => {
   const [formData, setFormData] = useState({ firstName: '', lastName: '', email: '', company: '', message: '' });
@@ -16,12 +13,14 @@ export const Contact = () => {
     setStatus('submitting');
     setErrorMsg('');
     try {
-      const { errors } = await client.models.ContactSubmission.create({
-        name: `${formData.firstName} ${formData.lastName}`.trim(),
-        email: formData.email,
-        message: formData.company ? `[${formData.company}] ${formData.message}` : formData.message,
-      });
-      if (errors) {
+      const { error } = await backend()
+        .from('contact_submission')
+        .insert({
+          name: `${formData.firstName} ${formData.lastName}`.trim(),
+          email: formData.email,
+          message: formData.company ? `[${formData.company}] ${formData.message}` : formData.message,
+        });
+      if (error) {
         setStatus('error');
         setErrorMsg('Something went wrong. Please try again.');
         return;
