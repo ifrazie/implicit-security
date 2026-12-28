@@ -22,5 +22,13 @@ export default defineConfig(({mode}) => {
       // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
     },
+    build: {
+      rollupOptions: {
+        // Amplify's build agent has a low open-file limit; Rollup 4 otherwise
+        // reads up to 1000 files at once and hits EMFILE on the large AWS SDK
+        // and lucide-react module graphs.
+        maxParallelFileOps: 20,
+      },
+    },
   };
 });
