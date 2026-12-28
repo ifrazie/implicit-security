@@ -1,22 +1,24 @@
 # Implicit Security
 
-Business website for Implicit Security, an AI-powered cybersecurity company. Built with React, TypeScript, Vite, and Tailwind CSS.
+Business website for Implicit Security (a trading name of Nekura Systems Inc.). Built with React, TypeScript, and Vite.
 
-## Pages
+## Site
 
-- **Home** — Hero section with animated terminal demo, feature grid, stats, and CTA
-- **Services** — Detailed breakdown of six core offerings (threat detection, cloud security, EDR, zero trust identity, data security, SOC automation)
-- **About** — Mission, core values, team bios, testimonials, trust center, and FAQ
-- **Contact** — Contact form, company info, and 24/7 incident response callout
+A single page with anchor-linked sections:
+
+- **Hero** — positioning statement and an index of the three products
+- **Palisade** — a runtime for AI agents you cannot fully trust (working prototype)
+- **Holdbound** — payment-change verification for small and midsize businesses (in development)
+- **Proofbound** — continuous insurance and questionnaire evidence (in development)
+- **Why us** — company background and team
+- **How we work** — operating principles
+- **Contact** — `mailto` to reach the team
 
 ## Tech Stack
 
 - React 19 + TypeScript
 - Vite 6
-- Tailwind CSS 4
-- React Router 7
-- Motion (Framer Motion) for animations
-- Lucide React for icons
+- Hand-authored CSS (IBM Plex type, navy/teal palette, light/dark via `prefers-color-scheme`)
 
 ## Getting Started
 
@@ -51,13 +53,10 @@ Copy `.env.example` to `.env` and fill in the values:
 ```
 src/
 ├── components/
-│   ├── Navbar.tsx
+│   ├── Navbar.tsx    # sticky header + anchor nav
 │   └── Footer.tsx
 ├── pages/
-│   ├── Home.tsx
-│   ├── Services.tsx
-│   ├── About.tsx
-│   └── Contact.tsx
+│   └── Home.tsx      # all page sections
 ├── App.tsx
 ├── main.tsx
 └── index.css
