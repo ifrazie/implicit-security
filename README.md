@@ -39,15 +39,6 @@ The dev server starts at `http://localhost:3000`.
 | `npm run clean`   | Remove `dist` folder         |
 | `npm run lint`    | Type-check with `tsc`        |
 
-## Environment Variables
-
-Copy `.env.example` to `.env` and fill in the values:
-
-| Variable         | Description                        |
-| ---------------- | ---------------------------------- |
-| `GEMINI_API_KEY` | API key for Google Gemini AI calls |
-| `APP_URL`        | URL where the app is hosted        |
-
 ## Project Structure
 
 ```
