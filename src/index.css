@@ -203,6 +203,7 @@ footer{
   font-size:14px;line-height:1.7;
 }
 footer p{margin:0}
+footer .copyright{margin-top:14px;color:var(--on-navy-soft);opacity:.75}
 
 @media (max-width:860px){
   header{position:static}
