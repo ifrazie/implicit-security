@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const Home = () => {
   return (
     <main id="top">
@@ -118,8 +116,8 @@ export const Home = () => {
             <h2>Why us</h2>
           </div>
           <div className="body-copy">
-            <p>Nekura Systems Inc. is a Delaware corporation, in business since February 2024, trading as Implicit Security. Founder Imamu Baraka Frazier has 20 years in government and corporate cybersecurity. Our Aegis Mesh pitch was the highest scored at Soonami Venturethon 11, 8.1 of 10 from seven advisors. Our white paper was accepted into the US Army xTech Search 10 review. We have held ten operator conversations with small utilities, and we call them conversations, because that is what they are.</p>
-            <p>Imamu also runs a cybersecurity mentoring initiative in Hillsborough County high schools, modeled on CyberPatriot. In the last 11 months, five mentored students have taken part-time jobs using those skills.</p>
+            <p>Nekura Systems Inc. is a Delaware corporation, in business since February 2024, trading as Implicit Security. Our founder has 20 years in government and corporate cybersecurity. Our Aegis Mesh pitch was the highest scored at Soonami Venturethon 11, 8.1 of 10 from seven advisors. Our white paper was accepted into the US Army xTech Search 10 review. We have held ten operator conversations with small utilities, and we call them conversations, because that is what they are.</p>
+            <p>Our founder also runs a cybersecurity mentoring initiative in Hillsborough County high schools, modeled on CyberPatriot. In the last 11 months, five mentored students have taken part-time jobs using those skills.</p>
           </div>
         </div>
       </section>
@@ -140,7 +138,7 @@ export const Home = () => {
           </div>
           <div>
             <p>Tell us which product, your company size, and your deadline. Renewal date, pilot window, or questionnaire due date: the date is what lets us tell you honestly whether we can help in time.</p>
-            <a className="email-btn" href="mailto:digiguru@implicitsecurity.com">digiguru@implicitsecurity.com</a>
+            <a className="email-btn" href="mailto:info@implicitsecurity.com">info@implicitsecurity.com</a>
           </div>
         </div>
       </section>
