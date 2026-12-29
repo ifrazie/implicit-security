@@ -1,0 +1,11 @@
+{
+  "name": "implicit-security-contact-fn",
+  "version": "1.0.0",
+  "description": "Lambda handler for the Implicit Security contact form (API Gateway + SES).",
+  "type": "module",
+  "private": true,
+  "main": "index.mjs",
+  "dependencies": {
+    "@aws-sdk/client-sesv2": "^3.700.0"
+  }
+}

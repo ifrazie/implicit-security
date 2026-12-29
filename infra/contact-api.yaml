@@ -1,0 +1,125 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Contact form API for the Implicit Security website.
+  API Gateway HTTP API -> Lambda -> Amazon SES (send from a verified domain identity).
+
+Parameters:
+  SenderAddress:
+    Type: String
+    Default: no-reply@implicitsecurity.com
+    Description: Verified "From" address (must be on the verified SES domain).
+  RecipientAddress:
+    Type: String
+    Default: info@implicitsecurity.com
+    Description: Inbox that receives inquiry notifications.
+  VerifiedDomain:
+    Type: String
+    Default: implicitsecurity.com
+    Description: SES domain identity authorized for sending.
+  AllowedOrigin:
+    Type: String
+    Default: https://implicit-security.amplify.app
+    Description: Browser origin allowed to call the API (CORS).
+  SendConfirmation:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'true'
+    Description: Send a confirmation email to the visitor (requires SES production access).
+
+Resources:
+  ContactFunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: SendEmail
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ses:SendEmail
+                Resource: !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/${VerifiedDomain}
+
+  ContactFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: nodejs22.x
+      Handler: index.handler
+      Architectures: [arm64]
+      MemorySize: 128
+      Timeout: 10
+      Role: !GetAtt ContactFunctionRole.Arn
+      Code: contact/
+      Environment:
+        Variables:
+          SENDER_ADDRESS: !Ref SenderAddress
+          RECIPIENT_ADDRESS: !Ref RecipientAddress
+          SEND_CONFIRMATION: !Ref SendConfirmation
+
+  ContactFunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${ContactFunction}
+      RetentionInDays: 30
+
+  ContactApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: implicit-security-contact
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowMethods:
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - content-type
+        MaxAge: 600
+
+  ContactIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref ContactApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt ContactFunction.Arn
+      IntegrationMethod: POST
+      PayloadFormatVersion: '2.0'
+
+  ContactRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref ContactApi
+      RouteKey: POST /contact
+      Target: !Sub integrations/${ContactIntegration}
+
+  ContactStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref ContactApi
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 10
+        ThrottlingRateLimit: 5
+
+  ContactInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref ContactFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ContactApi}/*/*/contact
+
+Outputs:
+  ContactApiUrl:
+    Description: Invoke URL for the contact endpoint (set as VITE_CONTACT_API_URL).
+    Value: !Sub https://${ContactApi}.execute-api.${AWS::Region}.amazonaws.com/contact

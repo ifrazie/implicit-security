@@ -1,3 +1,5 @@
+import { ContactForm } from '../components/ContactForm';
+
 export const Home = () => {
   return (
     <main id="top">
@@ -138,7 +140,8 @@ export const Home = () => {
           </div>
           <div>
             <p>Tell us which product, your company size, and your deadline. Renewal date, pilot window, or questionnaire due date: the date is what lets us tell you honestly whether we can help in time.</p>
-            <a className="email-btn" href="mailto:info@implicitsecurity.com">info@implicitsecurity.com</a>
+            <ContactForm />
+            <p className="contact-fallback">Prefer email? <a href="mailto:info@implicitsecurity.com">info@implicitsecurity.com</a></p>
           </div>
         </div>
       </section>
