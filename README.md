@@ -42,6 +42,7 @@ The dev server starts at `http://localhost:3000`.
 | Command           | Description                  |
 | ----------------- | ---------------------------- |
 | `npm run dev`     | Start dev server on port 3000 |
+| `npm run dev:host`| Dev server exposed on the local network (opt-in) |
 | `npm run build`   | Production build             |
 | `npm run preview` | Preview production build     |
 | `npm run clean`   | Remove `dist` folder         |
